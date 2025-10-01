@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid Al-Istiqomah - Website Resmi</title>
+    <style>
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Animasi Karakter Muslim */
+        .animation-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 999;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 20px;
+            left: -100px;
+            width: 80px;
+            height: 120px;
+            animation: walkToMosque 25s linear infinite;
+        }
+        
+        .character-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #f5d7b4;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .peci {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 20px;
+            background: #1b5e20;
+            border-radius: 50% 50% 0 0;
+            z-index: 1;
+        }
+        
+        .body {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #2e7d32;
+            border-radius: 10px;
+            z-index: 1;
+        }
+        
+        .sarung {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 50px;
+            background: #4caf50;
+            border-radius: 5px 5px 0 0;
+            z-index: 0;
+        }
+        
+        .leg-left, .leg-right {
+            position: absolute;
+            top: 90px;
+            width: 15px;
+            height: 30px;
+            background: #1b5e20;
+            border-radius: 5px;
+            animation: walkLegs 0.5s ease-in-out infinite alternate;
+        }
+        
+        .leg-left {
+            left: 35%;
+            transform-origin: top center;
+        }
+        
+        .leg-right {
+            left: 55%;
+            transform-origin: top center;
+            animation-delay: 0.25s;
+        }
+        
+        .arm-left, .arm-right {
+            position: absolute;
+            top: 45px;
+            width: 10px;
+            height: 30px;
+            background: #f5d7b4;
+            border-radius: 5px;
+            animation: walkArms 0.5s ease-in-out infinite alternate;
+        }
+        
+        .arm-left {
+            left: 25%;
+            transform-origin: top center;
+        }
+        
+        .arm-right {
+            left: 70%;
+            transform-origin: top center;
+            animation-delay: 0.25s;
+        }
+        
+        .mosque {
+            position: absolute;
+            bottom: 0;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            z-index: 10;
+        }
+        
+        .mosque-building {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 70px;
+            background: #8d6e63;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .mosque-roof {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 40px;
+            background: #d32f2f;
+            clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+        }
+        
+        .mosque-dome {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 25px;
+            background: #ffc107;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .mosque-minaret {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 15px;
+            height: 90px;
+            background: #8d6e63;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .mosque-minaret::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 15px;
+            background: #d32f2f;
+            border-radius: 50%;
+        }
+        
+        @keyframes walkToMosque {
+            0% {
+                left: -100px;
+            }
+            80% {
+                left: calc(100% - 200px);
+                opacity: 1;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            95% {
+                opacity: 0.1;
+            }
+            100% {
+                left: calc(100% + 100px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes walkLegs {
+            0% {
+                transform: rotate(-15deg);
+            }
+            100% {
+                transform: rotate(15deg);
+            }
+        }
+        
+        @keyframes walkArms {
+            0% {
+                transform: rotate(10deg);
+            }
+            100% {
+                transform: rotate(-10deg);
+            }
+        }
+        
+        /* Header dan navigasi */
+        header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.4s;
+            z-index: -1;
+        }
+        
+        nav ul li a:hover::before {
+            left: 0;
+        }
+        
+        nav ul li a.active {
+            background-color: rgba(255,255,255,0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(46, 125, 50, 0.9)), url('assets/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(46, 125, 50, 0.4), rgba(27, 94, 32, 0.6));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        /* Section umum */
+        section {
+            padding: 4rem 0;
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2e7d32;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9800, #2e7d32);
+            border-radius: 2px;
+        }
+        
+        /* Tentang kami */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            perspective: 1000px;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: rotateY(5deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: rotateY(0) rotateX(0) scale(1.02);
+        }
+        
+        /* Profil Masjid */
+        .profile-section {
+            background-color: #f9f9f9;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .profile-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .profile-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .profile-label {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Layanan */
+        .services {
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9800, #2e7d32);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: translateY(-5px);
+        }
+        
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #2e7d32;
+            font-size: 1.4rem;
+        }
+        
+        /* Kegiatan */
+        .activities-section {
+            background-color: #f9f9f9;
+        }
+        
+        .activity-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #2e7d32);
+        }
+        
+        .activity-title {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+        
+        .activity-date {
+            color: #777;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            background: #f0f0f0;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .video-container {
+            margin: 2rem 0;
+            text-align: center;
+            background: #f0f0f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .activity-content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+        
+        /* Informasi Jadwal Pengajian */
+        .schedule-section {
+            background-color: white;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .schedule-table th {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .schedule-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .schedule-table tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Berita */
+        .news {
+            background-color: #f9f9f9;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Detail Berita */
+        .news-detail {
+            display: none;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        
+        .news-detail.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .news-detail-title {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .news-detail-date {
+            color: #777;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .news-detail-image {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .news-detail-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .back-to-news {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .back-to-news:hover {
+            text-decoration: underline;
+        }
+        
+        /* Donasi */
+        .donation-section {
+            background-color: white;
+            text-align: center;
+        }
+        
+        .donation-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .donation-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #2e7d32);
+        }
+        
+        .bank-info {
+            font-size: 1.3rem;
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-banking-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .bank-option {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .bank-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-color: #2e7d32;
+        }
+        
+        .bank-logo {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #ff9800;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: #ff9800;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: zoomIn 0.3s ease-out;
+        }
+        
+        .modal h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .modal-close {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .mobile-banking-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .bank-option {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .about-content, .footer-content {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            /* PERBAIKAN: Video responsif untuk mobile */
+            .video-container video {
+                width: 100% !important;
+                max-width: 100%;
+                height: auto;
+            }
+            
+            /* PERBAIKAN: Tabel jadwal responsif */
+            .schedule-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            /* PERBAIKAN: Padding dan margin untuk mobile */
+            .activity-card, .news-detail, .donation-info {
+                padding: 1.5rem;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            /* PERBAIKAN: Teks lebih mudah dibaca di mobile */
+            body {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+            
+            .about-text p, .activity-content p, .news-detail-content p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            /* Animasi untuk mobile */
+            .animation-container {
+                height: 100px;
+            }
+            
+            .character {
+                width: 60px;
+                height: 90px;
+            }
+            
+            .mosque {
+                width: 90px;
+                height: 90px;
+            }
+        }
+        
+        /* PERBAIKAN: Media query untuk layar sangat kecil */
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .bank-info {
+                font-size: 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .profile-item, .service-card {
+                padding: 1.2rem;
+            }
+            
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+            
+            /* Animasi untuk layar sangat kecil */
+            .animation-container {
+                display: none; /* Sembunyikan animasi di layar sangat kecil untuk performa */
+            }
+        }
+        
+        /* PERBAIKAN: Media query untuk orientasi landscape di mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero p {
+                margin-bottom: 1rem;
+            }
+            
+            .animation-container {
+                display: none; /* Sembunyikan animasi di landscape untuk ruang lebih */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animasi Karakter Muslim -->
+    <div class="animation-container">
+        <div class="character">
+            <div class="character-body">
+                <div class="peci"></div>
+                <div class="head"></div>
+                <div class="body"></div>
+                <div class="sarung"></div>
+                <div class="leg-left"></div>
+                <div class="leg-right"></div>
+                <div class="arm-left"></div>
+                <div class="arm-right"></div>
+            </div>
+        </div>
+        
+        <div class="mosque">
+            <div class="mosque-building"></div>
+            <div class="mosque-roof"></div>
+            <div class="mosque-dome"></div>
+            <div class="mosque-minaret"></div>
+        </div>
+    </div>
+
+    <!-- Header dan Navigasi -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/images/logo-masjid.jpg" alt="Logo Masjid Al-Istiqomah">
+                    <h1>Masjid Al-Istiqomah</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda" class="nav-link active" data-target="beranda">Beranda</a></li>
+                        <li><a href="#profil" class="nav-link" data-target="profil">Profil</a></li>
+                        <li><a href="#kegiatan" class="nav-link" data-target="kegiatan">Kegiatan</a></li>
+                        <li><a href="#berita" class="nav-link" data-target="berita">Berita</a></li>
+                        <li><a href="#informasi" class="nav-link" data-target="informasi">Informasi</a></li>
+                        <li><a href="#donasi" class="nav-link" data-target="donasi">Donasi</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero active">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Selamat Datang di Website Resmi Masjid Al-Istiqomah</h2>
+                <p>Sebagai pusat kegiatan keislaman, kami berkomitmen untuk menyediakan layanan terbaik bagi jamaah dan masyarakat sekitar. Mari bersama-sama membangun peradaban Islam yang lebih baik.</p>
+                <a href="#donasi" class="btn">Sumbangan / Infaq</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="profil" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Masjid Al-Istiqomah</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Masjid Jami Al-Istiqomah terletak di Perumahan Ciomas River View, RT 001 RW 016, Desa Ciomas Rahayu, Kecamatan Ciomas, Bogor, Jawa Barat. Masjid ini diresmikan pada tanggal 2 Februari 2019 / 27 Jumadil Awal 1440H oleh Drs. Sutisna, Kepala Kecamatan Ciomas. Masjid ini berdiri di atas tanah wakaf dengan luas tanah 17 meter x 20 meter dan luas bangunan 16 meter x 16 meter. Masjid ini mampu menampung sekitar 320 jamaah.</p>
+                    <p>Fasilitas yang tersedia di Masjid Al-Istiqomah cukup lengkap, antara lain ruang ibadah, kamar tamir, tempat parkir kendaraan, perlengkapan pengurusan jenazah, pendingin ruangan (AC), sound system, tempat wudhu untuk ikhwan dan akhwat, toilet, serta dapur umum. Berbagai kegiatan keagamaan rutin dilaksanakan, seperti shalat fardu berjama'ah, shalat Jumat, majelis ta'lim, Taman Pendidikan Al-Quran (TPA), dan peringatan hari besar Islam (PHBI).</p>
+                    <p>Masjid ini dikelola oleh 21 orang pengurus yang berkomitmen untuk menjaga dan mengembangkan berbagai aktivitas keagamaan serta memberikan pelayanan terbaik kepada jamaah.</p>
+
+                </div>
+                <div class="about-image">
+                    <img src="assets/images/masjid-exterior.jpg" alt="Eksterior Masjid Al-Istiqomah">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Masjid -->
+    <section class="profile-section">
+        <div class="container">
+            <h2 class="section-title">PROFILE MASJID AL-ISTIQOMAH</h2>
+            <div class="profile-grid">
+                <div>
+                    <div class="profile-item">
+                        <div class="profile-label">Nama Masjid</div>
+                        <div>Masjid Jami Al-Istiqomah</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Alamat</div>
+                        <div>Perumahan Ciomas River View - RT 001 RW 016. Desa Ciomas Rahayu, Kecamatan Ciomas, Bogor, Jawa Barat</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Tanggal Peresmian</div>
+                        <div>02 Februari 2019/27 Jumadil Awal 1440H</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Diresmikan Oleh</div>
+                        <div>Drs. Sutisna/Kepala Kecamatan Ciomas</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Luas Tanah</div>
+                        <div>17 M x 20 M</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="profile-item">
+                        <div class="profile-label">Luas Bangunan</div>
+                        <div>16 M x 16 M</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Status Tanah</div>
+                        <div>Tanah Wakaf</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Kapasitas Masjid</div>
+                        <div>320 Jamaah</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Fasilitas Masjid</div>
+                        <div>Ruang Ibadah, Kamar Tamir, Parkir Kendaraan, Perlengkapan Pengurusan Jenazah, Pendingin AC, Sound System, Tempat Wudhu Ikhwan & Akhwat, Toilet Ikhwan & Akhwat dan Dapur Umum</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Aktifitas Masjid</div>
+                        <div>Shalat Fardu Berjama'ah, Shalat Jum'at, Majelis Ta'lim, Taman Pendidikan Al-Quran (TPA) dan PHBI</div>
+                    </div>
+                    <div class="profile-item">
+                        <div class="profile-label">Jumlah Pengurus</div>
+                        <div>21 Orang</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Layanan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🕌</div>
+                    <h3>Ibadah</h3>
+                    <p>Menyediakan fasilitas ibadah yang nyaman untuk shalat berjamaah, shalat Jumat, dan kegiatan ibadah lainnya.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Pendidikan</h3>
+                    <p>Program pengajian rutin, TPA/TPQ, kajian kitab, dan pelatihan keislaman untuk semua usia.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Sosial</h3>
+                    <p>Kegiatan bakti sosial, santunan anak yatim, bantuan untuk masyarakat kurang mampu, dan program sosial lainnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan -->
+    <section id="kegiatan" class="activities-section">
+        <div class="container">
+            <h2 class="section-title">Kegiatan Terkini</h2>
+            
+            <div class="activity-card">
+                <h3 class="activity-title">Acara Maulid Nabi Muhammad SAW 1447 H</h3>
+                <div class="activity-date">Ahad, 28 Februari 2025</div>
+                <div class="video-container">
+                    <!-- PERBAIKAN: Video dengan lebar responsif -->
+                    <video controls autoplay muted playsinline>
+                        <source src="assets/videos/maulid-nabi-1447h.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video.
+                    </video>
+                </div>
+                <div class="activity-content">
+                    <p>Bismillahir Rahmanir Rahim</p>
+                    <p>Assalamualaikum wa rahmatullahi wa barakatuh,</p>
+                    <p>Mewakili Panitia Maulid Nabi Muhammad SAW 1447 H, kami mengajak para warga dan jamaah Masjid Al Istiqomah Perumahan Ciomas River View RT 01/RW 16 untuk ikut berpartisipasi dalam kegiatan perayaan Maulid Nabi Muhammad SAW 1447 H Pada hari/Tanggal: Ahad/28 September 2025</p>
+                    <p>Pukul : 07.30 - 11.00</p>
+                    <p>Bagi warga yang ingin berpartisipasi silakan menghubungi Panitia.</p>
+                    <p>No. Rek. Masjid Al Istiqomah BSI: 7970990997</p>
+                    <p>Saldo Sementara Rp.5.050.000</p>
+                    <p>Ustadz Azis: 085775137180</p>
+                    <p>Bu Wida RT 01: 08125328822</p>
+                    <p>Bu indah RT 02: 081219503808</p>
+                    <p>Bagi para Donatur/warga yang sudah menyisihkan sebagian Hartanya, kami mengucapkan terima kasih. Semoga Allah Subhanahu Wa Ta'ala membalas kebaikan Bapak/Ibu dengan pahala yang berlipat ganda Aamiin🤲</p>
+                </div>
+            </div>
+            
+            <div class="activity-card">
+                <h3 class="activity-title">Laporan Kegiatan Maulid Nabi Muhammad SAW 1447 H</h3>
+                <div class="activity-date">29 September 2025</div>
+                <div class="video-container">
+                    <!-- PERBAIKAN: Video dengan lebar responsif -->
+                    <video controls autoplay muted playsinline>
+                        <source src="assets/videos/laporan-maulid-1447h.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video.
+                    </video>
+                </div>
+                <div class="activity-content">
+                    <p>Assalamu'alaikum warahmatullahi wabarakatuh</p>
+                    <p>Segala puji bagi Allah Subhanahu wa Ta'ala, shalawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Muhammad Shallallahu 'alaihi wasallam.</p>
+                    <p>Dengan penuh rasa syukur, kami panitia Maulid Nabi Muhammad SAW September 2025 menyampaikan terima kasih yang sebesar-besarnya atas dukungan dan partisipasi warga Perum Ciomas River View dalam menyukseskan acara ini.</p>
+                    <p>Alhamdulillah, berkat kebersamaan dan keikhlasan kita semua, kegiatan berjalan dengan lancar. Berikut kami sampaikan laporan ringkas:</p>
+                    <p>Donasi Maulid yang terkumpul: Rp 7.750.000,-</p>
+                    <p>Nasi kotak yang disediakan: ± 450 kotak</p>
+                    <p>Semoga setiap rupiah, tenaga, dan doa yang telah Bapak/Ibu berikan menjadi amal jariyah yang dibalas oleh Allah SWT dengan pahala yang berlipat ganda. Mari kita terus menjaga ukhuwah dan kebersamaan dalam membangun lingkungan yang penuh keberkahan.</p>
+                    <p>Wassalamu'alaikum warahmatullahi wabarakatuh</p>
+                    <p>Hormat kami,</p>
+                    <p>Panitia Maulid Nabi Muhammad SAW 1447 H / 2025 M</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Informasi Jadwal Pengajian -->
+    <section id="informasi" class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">Jadwal Pengajian Rutin</h2>
+            <div class="schedule-info">
+                <p>Berikut adalah jadwal pengajian rutin yang diselenggarakan oleh Masjid Al-Istiqomah:</p>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Waktu</th>
+                            <th>Kegiatan</th>
+                            <th>Pemateri</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Senin</td>
+                            <td>19.00 - 20.30</td>
+                            <td>Kajian Aqidah</td>
+                            <td>Ust. Ahmad Fauzi</td>
+                        </tr>
+                        <tr>
+                            <td>Selasa</td>
+                            <td>19.00 - 20.30</td>
+                            <td>Kajian Fiqih</td>
+                            <td>Ust. Muhammad Ali</td>
+                        </tr>
+                        <tr>
+                            <td>Rabu</td>
+                            <td>19.00 - 20.30</td>
+                            <td>Kajian Tafsir Al-Qur'an</td>
+                            <td>Ust. Abdullah Rahman</td>
+                        </tr>
+                        <tr>
+                            <td>Kamis</td>
+                            <td>19.00 - 20.30</td>
+                            <td>Kajian Sirah Nabawiyah</td>
+                            <td>Ust. Hasan Basri</td>
+                        </tr>
+                        <tr>
+                            <td>Jumat</td>
+                            <td>16.30 - 18.00</td>
+                            <td>Pengajian Remaja</td>
+                            <td>Ust. Farid Maulana</td>
+                        </tr>
+                        <tr>
+                            <td>Sabtu</td>
+                            <td>08.00 - 10.00</td>
+                            <td>TPA/TPQ</td>
+                            <td>Tim Guru TPA</td>
+                        </tr>
+                        <tr>
+                            <td>Ahad</td>
+                            <td>07.30 - 11.00</td>
+                            <td>Pengajian Umum</td>
+                            <td>Ust. Azis</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita -->
+    <section id="berita" class="news">
+        <div class="container">
+            <h2 class="section-title">Berita Terkini</h2>
+            
+            <div class="news-grid">
+                <div class="news-card" data-news="pengajian-rutin">
+                    <div class="news-image">
+                        <img src="assets/images/pengajian-rutin.jpg" alt="Pengajian Rutin">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">28 februari 2025</div>
+                        <h3>Masjid Al-Istiqomah </h3>
+                        <p>Mengucapkan Selamat Menunaikan Ibadah Puasa 1446 H"</p>
+                    </div>
+                </div>
+                
+                <div class="news-card" data-news="pembagian-sembako">
+                    <div class="news-image">
+                        <img src="assets/images/pembagian-sembako.jpg" alt="Maulid Nabi Muhammad">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">16 September 2024</div>
+                        <h3>Semesta Berseri Menyambut Maulid Nabi Muhammad Shalallahu 'Alaihi Wasallam</h3>
+                        <p>Hikmah Maulid Nabi Muhammad SAW</p>
+                    </div>
+                </div>
+                
+                <div class="news-card" data-news="renovasi-masjid">
+                    <div class="news-image">
+                        <img src="assets/images/renovasi-masjid.jpg" alt="Renovasi Masjid">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">20 Juli 2024</div>
+                        <h3>Perlombaan Gema Muharram Masjid Al-Istiqomah</h3>
+                        <p> bulan Muharram membawa kedamaian, berkah, dan kebahagiaan ke dalam hidup kita semua.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detail Berita -->
+            <div id="pengajian-rutin" class="news-detail">
+                <h2 class="news-detail-title">Dewan Kemakmuran Masjid Al-Istiqomah Mengucapkan Selamat Menunaikan Ibadah Puasa 1446 H</h2>
+                <div class="news-detail-date">28 februari 2025</div>
+                <div class="news-detail-image">
+                    <img src="assets/images/pengajian-rutin.jpg" alt="Pengajian Rutin">
+                </div>
+                <div class="news-detail-content">
+                   <p>Alhamdulillah, dengan penuh rasa syukur, Dewan Kemakmuran Masjid Al-Istiqomah mengucapkan Selamat Menunaikan Ibadah Puasa 1446 H yang jatuh pada tanggal 28 Februari 2025. Semoga Allah Subhanahu wa Ta'ala memberikan kemudahan, kekuatan, dan keberkahan bagi kita semua dalam menjalani ibadah puasa di bulan yang penuh ampunan ini.</p>
+                   <p>Ramadhan adalah bulan yang sangat istimewa, di mana setiap amal baik yang kita lakukan akan dilipatgandakan pahalanya. Ini adalah kesempatan bagi kita untuk membersihkan jiwa, memperbaiki diri, dan meningkatkan kualitas ibadah. Selain menahan diri dari makan dan minum, puasa juga mengajarkan kita untuk menahan hawa nafsu, menjaga lisan, dan memperbanyak amal shalih dalam kehidupan sehari-hari.</p>
+                   <p>Selama bulan Ramadhan ini, kami mengajak seluruh jamaah Masjid Al-Istiqomah untuk mempererat tali silaturahmi dan memperbanyak kegiatan ibadah, seperti shalat berjama'ah, tadarus Al-Qur'an, majelis ta'lim, serta kegiatan sosial lainnya. Semoga setiap langkah kita di bulan yang penuh berkah ini dapat membawa kita lebih dekat kepada Allah Subhanahu wa Ta'ala dan memperoleh ampunan serta rahmat-Nya yang luas.</p>
+                   <p>Selain itu, mari kita manfaatkan waktu di bulan Ramadhan untuk meningkatkan kepedulian sosial dan berbagi dengan sesama. Semoga segala amal yang kita lakukan, baik ibadah mahdah maupun sosial, diterima dan dilipatgandakan pahalanya oleh Allah. Kami juga berharap, semoga kita semua dapat meraih kemenangan di hari raya Idul Fitri dengan hati yang bersih dan penuh kebahagiaan.</p>
+                   <p>Selamat menjalankan ibadah puasa 1446 H! Semoga Allah memberikan kita kekuatan dan keberkahan dalam setiap langkah ibadah kita di bulan suci ini. Aamiin.</p>
+                   <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+                </div>
+                <a href="#" class="back-to-news">← Kembali ke Berita</a>
+            </div>
+            
+            <div id="pembagian-sembako" class="news-detail">
+                <h2 class="news-detail-title">Pembagian Sembako untuk Warga Kurang Mampu</h2>
+                <div class="news-detail-date">16 September 2024</div>
+                <div class="news-detail-image">
+                    <img src="assets/images/pembagian-sembako.jpg" alt="Pembagian Sembako">
+                </div>
+                <div class="news-detail-content">
+                    <h2>Semesta Berseri Menyambut Maulid Nabi Muhammad Shalallahu 'Alaihi Wasallam</h2>
+
+<p>Semesta ini berseri, penuh suka cita dan bahagia menyambut Maulid Nabi Muhammad Shalallahu 'Alaihi Wasallam pada tanggal 16 September 2024. Sebuah momen penuh berkah yang mengingatkan kita semua akan sifat mulia dan teladan luar biasa yang diberikan oleh Rasulullah SAW. Pada hari yang penuh kemuliaan ini, umat Islam di seluruh dunia merayakan kelahiran junjungan kita, Nabi Muhammad, dengan penuh rasa syukur dan kecintaan yang mendalam.</p>
+<p>Perayaan Maulid Nabi bukan hanya sekadar merayakan hari kelahiran beliau, tetapi juga merupakan momentum untuk merenungkan dan mengamalkan sunnah-sunnah Nabi dalam kehidupan sehari-hari. Rasulullah SAW adalah teladan terbaik dalam segala aspek kehidupan, dari akhlak, kepemimpinan, hingga cara berinteraksi dengan sesama. Mari kita manfaatkan kesempatan ini untuk memperbaharui niat, memperbaiki diri, dan lebih mendekatkan diri kepada Allah Subhanahu wa Ta'ala melalui shalawat dan amalan baik.</p>
+<p>Semoga dengan memperingati Maulid Nabi, kita semakin cinta kepada Rasulullah SAW, dan setiap langkah hidup kita senantiasa diilhami oleh ajaran dan akhlak beliau. Semoga Allah Subhanahu wa Ta'ala selalu memberikan kita taufik dan hidayah-Nya untuk mengikuti jejak Nabi Muhammad SAW dalam segala hal. Aamiin.</p>
+
+                </div>
+                <a href="#" class="back-to-news">← Kembali ke Berita</a>
+            </div>
+            
+            <div id="renovasi-masjid" class="news-detail">
+                <h2 class="news-detail-title">Perlombaan Gema Muharram Masjid Al-Istiqomah</h2>
+                <div class="news-detail-date">20 Juli 2024</div>
+                <div class="news-detail-image">
+                    <img src="assets/images/renovasi-masjid.jpg" alt="Renovasi Masjid">
+                </div>
+                <div class="news-detail-content">
+                        <h2>Perlombaan Gema Muharram Masjid Al-Istiqomah</h2>
+<p>Semoga cahaya bulan Muharram membawa kedamaian, berkah, dan kebahagiaan ke dalam hidup kita semua. Masjid Al-Istiqomah dengan penuh rasa syukur dan suka cita mengundang seluruh jamaah untuk turut serta dalam **Perlombaan Gema Muharram**. Acara ini diselenggarakan sebagai bentuk perayaan Tahun Baru Islam 1446 H, yang sekaligus menjadi momentum untuk mempererat ukhuwah Islamiyah dan meningkatkan semangat dalam beribadah.</p>
+<p>Perlombaan ini diharapkan tidak hanya menjadi ajang untuk meraih prestasi, tetapi juga sebagai wadah untuk saling memperkuat tali silaturahmi antar warga, serta menumbuhkan semangat kebersamaan dalam merayakan tahun baru Islam. Dalam setiap langkah, semoga kita dapat menjadikan bulan Muharram sebagai titik awal untuk memperbaiki diri dan melangkah lebih dekat kepada Allah Subhanahu wa Ta'ala. Kami mengajak seluruh jamaah untuk berpartisipasi dan memeriahkan acara ini dengan penuh semangat, serta menjadikan setiap momen di bulan yang penuh berkah ini sebagai ladang amal.</p>
+<p>Selamat merayakan Tahun Baru Islam 1446 H! Semoga setiap doa dan harapan kita dikabulkan, dan segala amal ibadah yang kita lakukan di bulan Muharram ini mendatangkan keberkahan yang berlimpah. Aamiin.</p>
+
+                </div>
+                <a href="#" class="back-to-news">← Kembali ke Berita</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donasi -->
+    <section id="donasi" class="donation-section">
+        <div class="container">
+            <h2 class="section-title">Salurkan Donasi Anda</h2>
+            <div class="donation-info">
+                <p>Bantu kami mengembangkan Masjid Al-Istiqomah dan berbagai programnya dengan menyalurkan donasi melalui:</p>
+                
+                <div class="bank-info">
+                    <span>Bank Syariah Indonesia (BSI)</span>
+                    <span>No. Rekening: 7970990997</span>
+                    <button class="copy-btn" onclick="copyToClipboard('7970990997')">Salin No. Rekening</button>
+                </div>
+                
+                <p>Atau melalui mobile banking:</p>
+                
+                <div class="mobile-banking-options">
+                    <div class="bank-option" onclick="showModal('BSI Mobile')">
+                        <div class="bank-logo">🏦</div>
+                        <div>BSI Mobile</div>
+                    </div>
+                    <div class="bank-option" onclick="showModal('BNI Mobile')">
+                        <div class="bank-logo">🏦</div>
+                        <div>BNI Mobile</div>
+                    </div>
+                    <div class="bank-option" onclick="showModal('BCA Mobile')">
+                        <div class="bank-logo">🏦</div>
+                        <div>BCA Mobile</div>
+                    </div>
+                    <div class="bank-option" onclick="showModal('Mandiri Online')">
+                        <div class="bank-logo">🏦</div>
+                        <div>Mandiri Online</div>
+                    </div>
+                </div>
+                
+                <p>Konfirmasi donasi dapat dilakukan dengan menghubungi:</p>
+                <p>Ustadz Azis: 085775137180</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <ul>
+                        <li><a href="https://www.google.com/maps?q=Perumahan+Ciomas+River+View+-+RT+001+RW+016.+Desa+Ciomas+Rahayu,+Kecamatan+Ciomas" target="_blank">Alamat: Perumahan Ciomas River View - RT 001 RW 016. Desa Ciomas Rahayu, Kecamatan Ciomas</a></li>
+                        <li><a href="mailto:masjidciomasriverview@gmail.com">Email: masjidciomasriverview@gmail.com</a></li>
+                        <li><a href="https://wa.me/6285751337180" target="_blank">Telepon: (0857) 5133 7180</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Menu Cepat</h3>
+                    <ul>
+                        <li><a href="#beranda" class="nav-link" data-target="beranda">Beranda</a></li>
+                        <li><a href="#profil" class="nav-link" data-target="profil">Profil</a></li>
+                        <li><a href="#kegiatan" class="nav-link" data-target="kegiatan">Kegiatan</a></li>
+                        <li><a href="#berita" class="nav-link" data-target="berita">Berita</a></li>
+                        <li><a href="#informasi" class="nav-link" data-target="informasi">Informasi</a></li>
+                        <li><a href="#donasi" class="nav-link" data-target="donasi">Donasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <p>Dapatkan update terbaru tentang kegiatan masjid melalui media sosial kami:</p>
+                    <div class="social-links">
+    <a href="https://www.instagram.com/masjidalistiqomahcrv?igsh=NzEzbHgxYTh6aXVm" class="social-link" target="_blank">📸</a>
+    <a href="https://youtube.com/@masjidal-istiqomahcrv5724?si=1cMoi-VsQApBy8PV" class="social-link" target="_blank">🎥</a>
+    <a href="https://www.tiktok.com/@masjidalistiqomahcrv?_t=ZS-9083qEXNl95&_r=1" class="social-link">🔗</a>
+</div>
+
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Masjid Al-Istiqomah. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="bankModal" class="modal">
+        <div class="modal-content">
+            <h3>Donasi Melalui Mobile Banking</h3>
+            <p>Untuk donasi melalui <span id="modalBankName"></span>, silakan ikuti langkah berikut:</p>
+            <ol style="text-align: left; margin: 1rem 0;">
+                <li>Buka aplikasi <span id="modalBankName2"></span></li>
+                <li>Pilih menu transfer</li>
+                <li>Masukkan nomor rekening: <strong>7970990997</strong></li>
+                <li>Pilih Bank Syariah Indonesia (BSI)</li>
+                <li>Masukkan nominal donasi</li>
+                <li>Konfirmasi transaksi</li>
+            </ol>
+            <button class="modal-close" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigasi antar section
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hapus kelas active dari semua link dan section
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Tambah kelas active ke link yang diklik
+                this.classList.add('active');
+                
+                // Tampilkan section yang sesuai
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+                
+                // Scroll ke section yang dipilih
+                document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Navigasi berita
+        document.querySelectorAll('.news-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const newsId = this.getAttribute('data-news');
+                
+                // Sembunyikan semua detail berita
+                document.querySelectorAll('.news-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Sembunyikan grid berita
+                document.querySelector('.news-grid').style.display = 'none';
+                
+                // Tampilkan detail berita yang dipilih
+                document.getElementById(newsId).classList.add('active');
+            });
+        });
+        
+        // Kembali ke berita
+        document.querySelectorAll('.back-to-news').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Sembunyikan semua detail berita
+                document.querySelectorAll('.news-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Tampilkan grid berita
+                document.querySelector('.news-grid').style.display = 'grid';
+            });
+        });
+        
+        // Salin nomor rekening
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor rekening berhasil disalin: ' + text);
+            });
+        }
+        
+        // Modal mobile banking
+        function showModal(bankName) {
+            document.getElementById('modalBankName').textContent = bankName;
+            document.getElementById('modalBankName2').textContent = bankName;
+            document.getElementById('bankModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('bankModal').style.display = 'none';
+        }
+        
+        // Tutup modal saat klik di luar
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('bankModal')) {
+                closeModal();
+            }
+        });
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tampilkan section beranda secara default
+            document.getElementById('beranda').classList.add('active');
+            
+            // Tambahkan beberapa karakter animasi dengan delay berbeda
+            setTimeout(() => {
+                createCharacter(3000);
+            }, 5000);
+            
+            setTimeout(() => {
+                createCharacter(5000);
+            }, 10000);
+        });
+        
+        // Fungsi untuk membuat karakter tambahan
+        function createCharacter(delay) {
+            const container = document.querySelector('.animation-container');
+            const character = document.createElement('div');
+            character.className = 'character';
+            character.style.animationDelay = `${delay}ms`;
+            
+            character.innerHTML = `
+                <div class="character-body">
+                    <div class="peci"></div>
+                    <div class="head"></div>
+                    <div class="body"></div>
+                    <div class="sarung"></div>
+                    <div class="leg-left"></div>
+                    <div class="leg-right"></div>
+                    <div class="arm-left"></div>
+                    <div class="arm-right"></div>
+                </div>
+            `;
+            
+            container.appendChild(character);
+        }
+    </script>
+</body>
+</html>
